@@ -4,9 +4,20 @@ import { Link } from "react-router-dom";
 
 export default function Dashboard() {
   const tools = [
-    { path: "drivers", label: "Manage Drivers", desc: "Add, edit, and verify driver accounts", color: "from-blue-600 to-indigo-600", icon: DriverIcon },
-    { path: "buses", label: "Manage Buses", desc: "Create fleets, capacity, and assignments", color: "from-emerald-600 to-teal-600", icon: BusIcon },
-    { path: "bookings", label: "View Bookings", desc: "Monitor, edit, and resolve tickets", color: "from-amber-500 to-orange-600", icon: TicketIcon },
+    {
+      path: "drivers",
+      label: "Manage Drivers",
+      desc: "Add, edit, and verify driver accounts",
+      color: "from-blue-600 to-indigo-600",
+      icon: DriverIcon,
+    },
+    {
+      path: "buses",
+      label: "Manage Buses",
+      desc: "Create fleets, capacity, and assignments",
+      color: "from-emerald-600 to-teal-600",
+      icon: BusIcon,
+    },
   ];
 
   return (
@@ -18,7 +29,7 @@ export default function Dashboard() {
             Admin Dashboard
           </h1>
           <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">
-            Quick access to operations, fleets, and tickets.
+            Quick access to operations and fleet management tools.
           </p>
         </div>
 
@@ -30,9 +41,13 @@ export default function Dashboard() {
               to={`/admin/${path}`}
               className="group relative overflow-hidden rounded-2xl bg-white p-5 ring-1 ring-gray-200 shadow-sm transition hover:shadow-md dark:bg-gray-800 dark:ring-gray-700"
             >
-              <div className={`absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${color} opacity-20 blur-2xl`} />
+              <div
+                className={`absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${color} opacity-20 blur-2xl`}
+              />
               <div className="flex items-start gap-4">
-                <div className={`grid h-12 w-12 place-items-center rounded-xl text-white shadow bg-gradient-to-br ${color}`}>
+                <div
+                  className={`grid h-12 w-12 place-items-center rounded-xl text-white shadow bg-gradient-to-br ${color}`}
+                >
                   <Icon />
                 </div>
                 <div>
@@ -56,46 +71,57 @@ export default function Dashboard() {
           ))}
         </div>
 
-        {/* Stats (static sample) */}
+        {/* Stats */}
         <div className="grid gap-4 sm:grid-cols-3">
           <Stat title="Active Drivers" value="42" />
           <Stat title="Buses Online" value="28" />
-          <Stat title="Open Tickets" value="13" />
+          <Stat title="Pending Approvals" value="7" />
         </div>
       </div>
     </div>
   );
 }
 
+/* ---------- Reusable Stat Card ---------- */
 function Stat({ title, value }) {
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-5 text-center shadow-sm dark:border-gray-800 dark:bg-gray-800">
       <p className="text-sm text-gray-600 dark:text-gray-300">{title}</p>
-      <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">{value}</p>
+      <p className="mt-1 text-2xl font-bold text-gray-900 dark:text-white">
+        {value}
+      </p>
     </div>
   );
 }
 
+/* ---------- Icons ---------- */
 function DriverIcon() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="h-6 w-6"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <path d="M12 12a5 5 0 100-10 5 5 0 000 10zM20 22a8 8 0 10-16 0" />
     </svg>
   );
 }
+
 function BusIcon() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="h-6 w-6"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
       <rect x="3" y="5" width="18" height="12" rx="2" />
       <path d="M6 17v2M18 17v2M3 13h18M7 9h2M11 9h2M15 9h2" />
-    </svg>
-  );
-}
-function TicketIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M3 7h18v4a2 2 0 110 4v4H3v-4a2 2 0 110-4V7z" />
-      <path d="M8 7v10M16 7v10" />
     </svg>
   );
 }

@@ -22,6 +22,7 @@ import BookingsList from "./routes/admin/BookingsList"; // <-- Import your booki
 import DriverDashboard from "./routes/driver/DriverDashboard";
 import DriverRegister from "./routes/driver/DriverRegister";
 import DriverLogin from "./routes/driver/DriverLogin";
+import PostBus from "./routes/driver/PostBus";
 
 // -------------------- USER --------------------
 import Home from "./routes/user/Home";
@@ -108,6 +109,7 @@ export default function App() {
         {/* -------------------- DRIVER ROUTES -------------------- */}
         <Route path="/driver/login" element={<DriverLogin />} />
         <Route path="/driver/register" element={<DriverRegister />} />
+        <Route path="/driver/post-bus" element={<PostBus />} />
         <Route
           path="/driver/dashboard"
           element={

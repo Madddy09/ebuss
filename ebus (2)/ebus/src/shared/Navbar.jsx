@@ -102,8 +102,6 @@ export default function Navbar() {
                 <Nav to="/admin" navItem={navItem} active={active}>Dashboard</Nav>
                 <Nav to="/admin/drivers" navItem={navItem} active={active}>Drivers</Nav>
                 <Nav to="/admin/buses" navItem={navItem} active={active}>Buses</Nav>
-                <Nav to="/admin/routes" navItem={navItem} active={active}>Routes</Nav>
-                <Nav to="/admin/logs" navItem={navItem} active={active}>Logs</Nav>
               </>
             )}
 
@@ -179,9 +177,7 @@ export default function Navbar() {
                 <MobileLink to="/admin" label="Dashboard" icon={<DashboardIcon />} onClick={() => setOpen(false)} />
                 <MobileLink to="/admin/drivers" label="Drivers" icon={<DriverIcon />} onClick={() => setOpen(false)} />
                 <MobileLink to="/admin/buses" label="Buses" icon={<BusIcon />} onClick={() => setOpen(false)} />
-                <MobileLink to="/admin/routes" label="Routes" icon={<RouteIcon />} onClick={() => setOpen(false)} />
-                <MobileLink to="/admin/logs" label="Logs" icon={<LogsIcon />} onClick={() => setOpen(false)} />
-              </>
+                </>
             )}
 
             {role === "driver" && (
